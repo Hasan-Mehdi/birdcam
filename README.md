@@ -1,10 +1,10 @@
-# Bird Cam
+# Birds Are Free
 
 **A solar-powered camera on a backyard feeder that names the birds as they land.**
-Watch at **[birdsarefree.com](https://birdsarefree.com)** (live from 7 am to 5 pm New York time;
-when the camera is off, it replays past visits).
+Watch at **[birdsarefree.com](https://birdsarefree.com)**. It's live from 7 am to 5 pm New York time when the
+camera is up; the rest of the time the page replays past visits.
 
-[![The live page: a cardinal, a finch and a sparrow at the feeder, each named in the corner](media/page.png)](https://birdsarefree.com)
+[![Nine birds it has named at the feeder, each in a short clip: cardinal, blue jay, goldfinch, red-winged blackbird, red-bellied woodpecker, house finch, chickadee, nuthatch and tree sparrow](media/birds-nine.gif)](https://birdsarefree.com)
 
 ## How well it names birds
 
@@ -21,21 +21,14 @@ visits held out of training.
   answer, and a second judge settled the disagreements. That gave 3,864 labelled birds.
 - **The limit:** the test birds came to the same feeder and camera, so this says nothing about other yards.
 
-![A day at the feeder: 37 mourning doves, 37 titmice, 34 chickadees and six more species](media/birds.png)
-
 ## How it works
 
-```mermaid
-flowchart LR
-    S(["solar panel<br/>+ battery"]) --> P["<b>Raspberry Pi 4</b><br/>camera, mic,<br/>1080p stream"]
-    P --> R["<b>Cloud server</b><br/>relays the video,<br/>keeps the last 3 hours"]
-    R --> D["<b>Detector + species model</b><br/>live labels"]
-    R --> C["<b>Clipper</b><br/>one clip per visit,<br/>named with BioCLIP 2"]
-    D --> W(["birdsarefree.com"])
-    C --> W
-    C --> X(["Discord"])
-```
+![One real moment at the feeder, four steps: the Pi films it, the server finds each bird, a second model names it, and the page shows who is here](media/birds-how.gif)
 
+<sub>One real moment. The boxes and names are what the two models said on these frames.</sub>
+
+- **Three models, none of them on the Pi.** A Raspberry Pi 4 sends the video to a cloud server. There, a
+  YOLO26n detector finds each bird, a small YOLO26n classifier names it live, and BioCLIP 2 names the saved clips.
 - **Power is the hard part.** The Pi sleeps at night, a timer board wakes it at 7 am, and it logs its
   battery and temperature every minute. The page shows the readings live.
 - **One viewer or fifty costs the Pi the same.** It sends one stream, and the server handles everyone else.
