@@ -1,7 +1,8 @@
 # Bird Cam
 
 **A solar-powered camera on a backyard feeder that names the birds as they land.**
-Watch at **[birdsarefree.com](https://birdsarefree.com)** (on from 7 am to 5 pm New York time).
+Watch at **[birdsarefree.com](https://birdsarefree.com)** (live from 7 am to 5 pm New York time;
+when the camera is off, it replays past visits).
 
 [![The live page: a cardinal, a finch and a sparrow at the feeder, each named in the corner](media/page.png)](https://birdsarefree.com)
 
